@@ -1,0 +1,87 @@
+.footer-container
+{
+    padding:20px 20px;
+    background: #2E2525;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color:#fff;
+    margin-top:30px;
+}
+.footer-container p{
+    margin-bottom: 20px;
+    font-size:13px;
+}
+.footer-img
+{
+    display:flex;
+    align-items: center;
+    justify-content: space-around;
+  
+}
+.footer-img img{
+    width:200px;
+    margin-left:50px;
+    margin-right:50px;
+}
+.footeritlyfont
+{  font-family: "Caveat", cursive;
+    
+    font-size: 35px;
+    margin-top: 10px;
+    font-weight: 500;
+  font-style: normal;
+}
+
+@media only screen and (max-width: 550px) {
+
+
+    .footer-img img{
+        width:100px;
+        margin-left:20px;
+        margin-right:20px;
+    }
+
+}
+@media only screen and (max-width: 475px) {
+
+    .footeritlyfont
+    { 
+        font-size:25px;
+    }
+
+}
+@media only screen and (max-width: 400px) {
+
+    .footeritlyfont
+    { 
+        font-size:25px;
+    }
+    .footer-img img{
+        width:100px;
+        margin-left:10px;
+        margin-right:10px;
+    }
+
+}
+@media only screen and (max-width: 358px) {
+
+    .footeritlyfont
+    { 
+        font-size:25px;
+    }
+    .footer-img img{
+        width:100px;
+        margin-left:10px;
+        margin-right:10px;
+    }
+    .footh3
+    {
+        font-size:15px !important;
+    }
+
+}
+i{
+    color:white;
+}

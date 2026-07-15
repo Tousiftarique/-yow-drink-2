@@ -1,0 +1,9 @@
+.hero
+{
+    width:100%;
+}
+.hero img{
+    border-radius:30px;
+    border:5px solid #fff;
+    width:100%;
+}
