@@ -1,23 +1,35 @@
-.goTopHidden
-{
-    display:none;
+.go-top{
+  position:fixed;
+  right:26px;
+  bottom:26px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:none;
+  background:var(--ink);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:45;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s, background .35s var(--ease);
+  box-shadow:0 10px 24px rgba(26,22,19,0.22);
 }
-.goTop{
-display: block;
-&__text{
-position:fixed;
-background-color: rgb(252, 248, 241,0.8);
-box-shadow: 2px 2px 5px yellow;
-width:30px;
-height:30px;
-border-radius: 25px;
-bottom: 5%;
-left: 90%;
-cursor: pointer;
-text-align: center;
-line-height: 30px;
-&:hover{
-    transform: scale(1.1);
+
+.go-top.is-visible{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
 }
+
+.go-top:hover{
+  background:var(--accent);
 }
+
+@media only screen and (max-width: 900px){
+  .go-top{ right:16px; bottom:16px; width:40px; height:40px; }
 }
