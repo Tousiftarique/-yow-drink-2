@@ -1,16 +1,3 @@
-<<<<<<< HEAD
-import React from 'react'
-import hero from '../../assets/home_banner.jpeg'
-import './Hero.css'
-
-const Hero = () => {
-  return (
-    <div>
-      <div className='hero'>
-        <img src={hero} />
-      </div>
-    </div>
-=======
 import React, { useEffect, useState, useCallback } from 'react'
 import hero from '../../assets/home_banner_opt.jpeg'
 import './Hero.css'
@@ -135,7 +122,6 @@ const Hero = () => {
         </div>
       </div>
     </section>
->>>>>>> c731563 (Updated footer and product styles)
   )
 }
 
