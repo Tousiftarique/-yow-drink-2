@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .goTopHidden
 {
     display:none;
@@ -21,3 +22,40 @@ line-height: 30px;
 }
 }
 }
+=======
+.go-top{
+  position:fixed;
+  right:26px;
+  bottom:26px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:none;
+  background:var(--ink);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:45;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s, background .35s var(--ease);
+  box-shadow:0 10px 24px rgba(26,22,19,0.22);
+}
+
+.go-top.is-visible{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.go-top:hover{
+  background:var(--accent);
+}
+
+@media only screen and (max-width: 900px){
+  .go-top{ right:16px; bottom:16px; width:40px; height:40px; }
+}
+>>>>>>> c731563 (Updated footer and product styles)
