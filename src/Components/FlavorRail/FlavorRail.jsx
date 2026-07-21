@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-scroll'
 import { flavors } from '../../data/flavors'
 import './FlavorRail.css'
@@ -9,7 +9,7 @@ import './FlavorRail.css'
 // to match — so buttons, underlines and the eyebrow labels all shift in
 // step with the can currently in view.
 const FlavorRail = () => {
-  const [active, setActive] = useState(flavors[0].id)
+  const [active, setActive] = useState(flavors[0].slug)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -21,7 +21,7 @@ const FlavorRail = () => {
 
   useEffect(() => {
     const sections = flavors
-      .map(f => document.getElementById(f.id))
+      .map(f => document.getElementById(`flavour-${f.slug}`))
       .filter(Boolean)
 
     if (!sections.length) return
@@ -36,9 +36,9 @@ const FlavorRail = () => {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const flavor = flavors.find(f => f.id === entry.target.id)
+            const flavor = flavors.find(f => `flavour-${f.slug}` === entry.target.id)
             if (flavor) {
-              setActive(flavor.id)
+              setActive(flavor.slug)
               applyAccent(flavor)
             }
           }
@@ -56,11 +56,11 @@ const FlavorRail = () => {
       {flavors.map((f) => (
         <Link
           key={f.id}
-          to={f.id}
+          to={`flavour-${f.slug}`}
           smooth={true}
           offset={-60}
           duration={500}
-          className={`rail-dot ${active === f.id ? 'is-active' : ''}`}
+          className={`rail-dot ${active === f.slug ? 'is-active' : ''}`}
           style={{ '--dot-color': f.accent }}
         >
           <span className="rail-dot-mark" />

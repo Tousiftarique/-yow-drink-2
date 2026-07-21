@@ -1,23 +1,18 @@
-import React from 'react'
-import Navbar from './Components/Navbar/Navbar'
-import Hero from './Components/Hero/Hero'
-import Product from './Components/Product/Product'
-import Footer from './Components/Footer/Footer'
-import Contact from './Components/Contact/Contact'
-import FlavorRail from './Components/FlavorRail/FlavorRail'
-import Scrolltop from './Components/Scrolltop/Scrolltop'
+import { lazy, Suspense } from 'react'
+import { Routes, Route } from 'react-router-dom'
+import Layout from './Components/Layout/Layout'
+
+const Home = lazy(() => import('./Pages/Home/Home'))
 
 const App = () => {
   return (
-    <div>
-      <Navbar />
-      <Hero />
-      <Product />
-      <Contact />
-      <Footer />
-      <FlavorRail />
-      <Scrolltop />
-    </div>
+    <Suspense fallback={null}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="*" element={<Home />} />
+        </Route>
+      </Routes>
+    </Suspense>
   )
 }
 

@@ -1,0 +1,101 @@
+.featured-products{
+  margin-top:0;
+  padding:110px 0;
+  background:var(--cream);
+}
+
+.featured-products-inner{
+  text-align:center;
+}
+
+.featured-products-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:11px 26px;
+  border-radius:999px;
+  background:var(--gold);
+  color:var(--ink);
+  font-weight:800;
+  font-size:13px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+
+.featured-products-title{
+  margin-top:26px;
+  font-size:clamp(30px, 4.4vw, 52px);
+  color:var(--ink);
+  text-shadow:3px 3px 0 rgba(16,24,32,0.1), 6px 6px 0 rgba(16,24,32,0.05);
+}
+
+.featured-products-grid{
+  margin-top:64px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:28px;
+}
+
+.featured-card{
+  flex:1 1 calc(25% - 21px);
+  min-width:260px;
+  background:var(--paper);
+  border-radius:var(--radius-lg);
+  padding:36px;
+  box-shadow:0 24px 50px -24px rgba(16,24,32,0.16);
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.featured-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 30px 60px -20px rgba(16,24,32,0.22);
+}
+
+.featured-card-media{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  min-height:190px;
+}
+
+.featured-card-case{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:10px 10px 12px;
+  border:1.5px dashed var(--line);
+  border-radius:var(--radius-md);
+}
+
+.featured-card-case img{
+  max-height:110px;
+  width:auto;
+}
+
+.featured-card-note{
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  white-space:nowrap;
+}
+
+.featured-card-can{
+  max-height:150px;
+  width:auto;
+}
+
+@media only screen and (max-width: 1080px){
+  .featured-card{ flex-basis:calc(50% - 14px); }
+}
+
+@media only screen and (max-width: 640px){
+  .featured-products{ margin-top:0; padding:70px 0; }
+  .featured-products-grid{ gap:20px; }
+  .featured-card{ flex-basis:100%; padding:28px; }
+  .featured-card-case img{ max-height:90px; }
+  .featured-card-can{ max-height:120px; }
+}

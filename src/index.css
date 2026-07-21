@@ -1,23 +1,28 @@
 /* ===================================================================
    YOW! Drinks — design tokens
-   Palette rooted in the can itself: warm cream paper, near-black ink,
-   and the cola-red brand mark. Every flavour section then blends its
-   own two-tone accent on top of this base (see data/flavors.js).
+   Bold, energetic palette on a clean white base: vivid orange as the
+   primary brand color, deep blue as its counterpart, and a gold pop
+   for small highlights. Every flavour card layers its own two-tone
+   accent on top of this base (see data/flavors.js).
 =================================================================== */
 :root{
-  --ink:#1A1613;
-  --ink-soft:#6b615a;
-  --cream:#FFF8EF;
+  --ink:#101820;
+  --ink-soft:#5b6572;
+  --cream:#FFF6EC;
   --paper:#FFFFFF;
-  --line:#EAE1D3;
+  --line:#EDE4D8;
 
-  --brand:#A11519;
-  --brand-soft:#FBD9C4;
+  --brand:#FF5A1F;
+  --brand-dark:#E6470E;
+  --brand-soft:#FFE2D1;
+  --blue:#0C3C78;
+  --blue-soft:#DCE7F7;
+  --gold:#FFC300;
 
   /* Flavour-reactive accent — updated at runtime by FlavorRail
      as the visitor scrolls past each product section. */
-  --accent:#A11519;
-  --accent-soft:#FBD9C4;
+  --accent:#FF5A1F;
+  --accent-soft:#FFE2D1;
 
   --radius-lg:28px;
   --radius-md:18px;
@@ -39,7 +44,7 @@ html{
 }
 
 body{
-  background:var(--cream);
+  background:var(--paper);
   color:var(--ink);
   font-family:var(--font-body);
   font-weight:500;
@@ -49,8 +54,8 @@ body{
 
 h1,h2,h3,h4{
   font-family:var(--font-display);
-  font-weight:600;
-  line-height:1.05;
+  font-weight:700;
+  line-height:1.02;
   letter-spacing:-0.01em;
 }
 
@@ -87,14 +92,60 @@ img{
   margin:0 auto;
 }
 
+section[id]{
+  scroll-margin-top:110px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:17px 32px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:15px;
+  letter-spacing:0.01em;
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), transform .2s var(--ease), filter .2s var(--ease), box-shadow .3s var(--ease);
+}
+
+.btn-primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 10px 24px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+  box-shadow:0 14px 28px -8px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+.btn-ghost{
+  border-color:var(--ink);
+  color:var(--ink);
+}
+
+.btn-ghost:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:translateY(-2px);
+}
+
+@media only screen and (max-width: 600px){
+  .btn{ padding:14px 24px; font-size:14px; }
+}
+
 .eyebrow{
   display:inline-flex;
   align-items:center;
   gap:8px;
   font-family:var(--font-body);
-  font-weight:700;
+  font-weight:800;
   font-size:12.5px;
-  letter-spacing:0.14em;
+  letter-spacing:0.15em;
   text-transform:uppercase;
   color:var(--accent);
   transition:color .5s var(--ease);

@@ -6,12 +6,36 @@ import diet from '../assets/cutout/diet.webp'
 import citrus from '../assets/cutout/lemon.webp'
 import guava from '../assets/cutout/guava.webp'
 
+// Placeholder ingredients/nutrition — TODO: replace with real per-flavour
+// label data before shipping. Sugar variants share a generic 42kcal/10.5g
+// sugar profile, diet uses a 1kcal/sweetener profile.
+const SUGAR_NUTRITION = [
+  { label: 'Energy', value: '180 kJ / 42 kcal' },
+  { label: 'Fat', value: '0 g' },
+  { label: 'of which saturates', value: '0 g' },
+  { label: 'Carbohydrate', value: '10.5 g' },
+  { label: 'of which sugars', value: '10.5 g' },
+  { label: 'Protein', value: '0 g' },
+  { label: 'Salt', value: '0.01 g' },
+]
+
+const DIET_NUTRITION = [
+  { label: 'Energy', value: '5 kJ / 1 kcal' },
+  { label: 'Fat', value: '0 g' },
+  { label: 'of which saturates', value: '0 g' },
+  { label: 'Carbohydrate', value: '0 g' },
+  { label: 'of which sugars', value: '0 g' },
+  { label: 'Protein', value: '0 g' },
+  { label: 'Salt', value: '0.01 g' },
+]
+
 // Single source of truth for every flavour: its id/section anchor,
 // display copy, pack info and its two-tone brand colour.
 // The colour pair drives the page's flavour-reactive accent system.
 export const flavors = [
   {
     id: 'colasec',
+    slug: 'cola',
     nav: 'YOW! Cola',
     name: 'YOW! Cola',
     tag: 'The original',
@@ -20,9 +44,14 @@ export const flavors = [
     image: cola,
     accent: '#A11519',
     soft: '#FBD9C4',
+    ingredients: 'Carbonated water, sugar, colour (caramel E150d), acids (phosphoric acid, citric acid), flavourings (including caffeine), preservative (sodium benzoate).',
+    nutrition: SUGAR_NUTRITION,
+    highlights: ['Rich, deep cola bite', 'Balanced citrus top-note', 'That unmistakable fizz'],
+    serve: 'Best served straight from the fridge — the colder the better.',
   },
   {
     id: 'orangesec',
+    slug: 'orange',
     nav: 'YOW! Orange',
     name: 'YOW! Citrus — Orange',
     tag: 'Fan favourite',
@@ -31,9 +60,14 @@ export const flavors = [
     image: orange,
     accent: '#D04800',
     soft: '#FFDBAE',
+    ingredients: 'Carbonated water, sugar, orange flavourings, acid (citric acid), colour (beta-carotene), preservative (sodium benzoate).',
+    nutrition: SUGAR_NUTRITION,
+    highlights: ['Fresh-squeezed orange character', 'Bright citrus fizz', 'No shortage of sunshine'],
+    serve: 'Great solo, or as a mixer for a citrus mocktail.',
   },
   {
     id: 'berrysec',
+    slug: 'berry',
     nav: 'YOW! Berry',
     name: 'YOW! Berry',
     tag: 'Strawberry flavour',
@@ -42,9 +76,14 @@ export const flavors = [
     image: berry,
     accent: '#C81E3F',
     soft: '#FFD3DC',
+    ingredients: 'Carbonated water, sugar, strawberry flavourings, acid (citric acid), colour (anthocyanins), preservative (sodium benzoate).',
+    nutrition: SUGAR_NUTRITION,
+    highlights: ['Ripe strawberry sweetness', 'Light, fruity fizz', 'A dessert-can favourite'],
+    serve: 'Pairs perfectly with something sweet on the side.',
   },
   {
     id: 'mangosec',
+    slug: 'mango',
     nav: 'YOW! Mango',
     name: 'YOW! Mango',
     tag: 'Exotic sweetness',
@@ -53,9 +92,14 @@ export const flavors = [
     image: mango,
     accent: '#DE8A00',
     soft: '#FFE6B0',
+    ingredients: 'Carbonated water, sugar, mango flavourings, acid (citric acid), colour (beta-carotene), preservative (sodium benzoate).',
+    nutrition: SUGAR_NUTRITION,
+    highlights: ['Tropical mango sweetness', 'Smooth, juicy finish', 'Sunshine in every sip'],
+    serve: 'Serve chilled for the full tropical hit.',
   },
   {
     id: 'citrussec',
+    slug: 'citrus',
     nav: 'YOW! Lemon',
     name: 'YOW! Citrus — Lemon & Lime',
     tag: 'Leader of the range',
@@ -64,9 +108,14 @@ export const flavors = [
     image: citrus,
     accent: '#5E9E1F',
     soft: '#E9F6C2',
+    ingredients: 'Carbonated water, sugar, lemon & lime flavourings, acid (citric acid), preservative (sodium benzoate).',
+    nutrition: SUGAR_NUTRITION,
+    highlights: ['Sharp lemon & lime zing', 'Crisp, clean fizz', 'Doubles as a mixer'],
+    serve: 'The go-to base for a mocktail — just add ice.',
   },
   {
     id: 'dietsec',
+    slug: 'diet',
     nav: 'YOW! Diet',
     name: 'YOW! Diet — Cola',
     tag: 'Low / no calorie',
@@ -75,9 +124,14 @@ export const flavors = [
     image: diet,
     accent: '#1A1613',
     soft: '#DCD9D6',
+    ingredients: 'Carbonated water, colour (caramel E150d), acids (phosphoric acid, citric acid), sweeteners (aspartame, acesulfame K), flavourings (including caffeine), preservative (sodium benzoate).',
+    nutrition: DIET_NUTRITION,
+    highlights: ['All the cola flavour', 'Zero sugar, zero compromise', 'Light, crisp fizz'],
+    serve: 'Just as good over ice as it is straight from the can.',
   },
   {
     id: 'guavasec',
+    slug: 'guava',
     nav: 'YOW! Guava',
     name: 'YOW! Guava',
     tag: 'Sunshine in a sip',
@@ -86,5 +140,9 @@ export const flavors = [
     image: guava,
     accent: '#D6417A',
     soft: '#FBD9E6',
+    ingredients: 'Carbonated water, sugar, guava flavourings, acid (citric acid), colour (beetroot red), preservative (sodium benzoate).',
+    nutrition: SUGAR_NUTRITION,
+    highlights: ['Ripe pink guava sweetness', 'Playful pop of fizz', 'The boldest flavour in the range'],
+    serve: 'A standout at parties — pour it over ice for maximum fizz.',
   },
 ]

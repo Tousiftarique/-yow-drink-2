@@ -1,8 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import './Navbar.css'
-import logo from '../../assets/logo_dark.png'
-import { Link } from 'react-scroll'
+import logoDark from '../../assets/logo_dark.png'
+import { Link } from 'react-router-dom'
 import { flavors } from '../../data/flavors'
+
+const NAV_LINKS = [
+  { to: '#about', label: 'About' },
+]
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
@@ -18,37 +22,42 @@ const Navbar = () => {
   return (
     <header className={`nav-header ${scrolled ? 'is-scrolled' : ''}`}>
       <nav className="wrap nav-inner">
-        <a
-          href="#"
-          className="nav-logo"
-          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-        >
-          <img src={logo} alt="YOW! Drinks" />
-        </a>
+        <Link to="/" className="nav-logo">
+          <img src={logoDark} alt="YOW! Drinks" />
+        </Link>
 
         <ul className="nav-links">
+          {NAV_LINKS.map(link => (
+            <li key={link.to}>
+              <a href={link.to} className="nav-link">
+                {link.label}
+              </a>
+            </li>
+          ))}
+
           <li className="nav-dropdown">
-            <span className="nav-discover">
+            <a href="#flavours" className="nav-discover">
               Flavours
               <svg width="11" height="7" viewBox="0 0 11 7" fill="none">
                 <path d="M1 1L5.5 5.5L10 1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-            </span>
+            </a>
             <ul className="nav-dropdown-menu">
               {flavors.map(f => (
                 <li key={f.id}>
-                  <Link to={f.id} smooth={true} offset={-70} duration={500}>
+                  <a href={`#flavour-${f.slug}`}>
                     <span className="dropdown-swatch" style={{ background: f.accent }} />
                     {f.nav}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
           </li>
+
           <li>
-            <Link to="contactsec" smooth={true} offset={-40} duration={500} className="nav-cta">
+            <a href="#contact" className="nav-cta">
               Contact
-            </Link>
+            </a>
           </li>
         </ul>
 
@@ -62,33 +71,37 @@ const Navbar = () => {
       </nav>
 
       <div className={`nav-mobile ${open ? 'is-open' : ''}`}>
+        <ul className="nav-mobile-top">
+          {NAV_LINKS.map(link => (
+            <li key={link.to}>
+              <a href={link.to} onClick={() => setOpen(false)}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
         <p className="nav-mobile-label">Flavours</p>
         <ul>
           {flavors.map(f => (
             <li key={f.id}>
-              <Link
-                to={f.id}
-                smooth={true}
-                offset={-70}
-                duration={500}
+              <a
+                href={`#flavour-${f.slug}`}
                 onClick={() => setOpen(false)}
               >
                 <span className="dropdown-swatch" style={{ background: f.accent }} />
                 {f.nav}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
-        <Link
-          to="contactsec"
-          smooth={true}
-          offset={-40}
-          duration={500}
+        <a
+          href="#contact"
           className="nav-cta nav-cta-mobile"
           onClick={() => setOpen(false)}
         >
           Contact
-        </Link>
+        </a>
       </div>
     </header>
   )

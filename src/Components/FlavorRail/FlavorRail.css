@@ -1,67 +1,4 @@
-.flavor-rail{
-  position:fixed;
-  right:26px;
-  top:50%;
-  transform:translateY(-50%);
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-  z-index:40;
-}
-
-.rail-dot{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  cursor:pointer;
-}
-
-.rail-dot-mark{
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:var(--dot-color);
-  opacity:0.35;
-  transition:opacity .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
-}
-
-.rail-dot-label{
-  font-family:var(--font-body);
-  font-weight:700;
-  font-size:11px;
-  letter-spacing:0.04em;
-  text-transform:uppercase;
-  color:var(--ink);
-  background:var(--paper);
-  padding:5px 10px;
-  border-radius:20px;
-  opacity:0;
-  transform:translateX(6px);
-  transition:opacity .25s var(--ease), transform .25s var(--ease);
-  box-shadow:0 6px 18px rgba(26,22,19,0.1);
-  pointer-events:none;
-  white-space:nowrap;
-}
-
-.rail-dot:hover .rail-dot-label{
-  opacity:1;
-  transform:translateX(0);
-}
-
-.rail-dot:hover .rail-dot-mark{
-  opacity:0.7;
-}
-
-.rail-dot.is-active .rail-dot-mark{
-  opacity:1;
-  transform:scale(1.35);
-  box-shadow:0 0 0 4px color-mix(in srgb, var(--dot-color) 25%, transparent);
-}
-
-@media (max-width: 900px){
-  .flavor-rail{ display:none; }
-}
-.flavor-rail{
+/* .flavor-rail{
   position:fixed;
   right:26px;
   top:50%;
@@ -110,7 +47,7 @@
   opacity:0;
   transform:translateX(6px);
   transition:opacity .25s var(--ease), transform .25s var(--ease);
-  box-shadow:0 6px 18px rgba(26,22,19,0.1);
+  box-shadow:0 6px 18px rgba(16,24,32,0.12);
   pointer-events:none;
   white-space:nowrap;
 }
@@ -132,4 +69,4 @@
 
 @media (max-width: 900px){
   .flavor-rail{ display:none; }
-}
+} */

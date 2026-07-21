@@ -1,7 +1,6 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import hero from '../../assets/home_banner_opt.jpeg'
 import './Hero.css'
-import { Link, scroller } from 'react-scroll'
 import { flavors } from '../../data/flavors'
 
 const Hero = () => {
@@ -19,89 +18,59 @@ const Hero = () => {
   }, [paused, next])
 
   const goToProduct = () => {
-    scroller.scrollTo(active.id, { smooth: true, duration: 600, offset: -70 })
+    document.getElementById(`flavour-${active.slug}`)?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
-    <section className="hero">
+    <section className="hero" style={{ '--show-accent': active.accent, '--show-soft': active.soft }}>
+      <div className="hero-bg" aria-hidden="true" />
+
       <div className="wrap hero-inner">
         <div className="hero-copy">
-          {/* <span className="eyebrow">UK · 7 Flavours · Zero Compromise</span> */}
-          <h1 className="hero-title">
-            {/* Crack one open.<br /> */}
-            <span className="hero-title-accent">Sip &amp; say YOW.</span>
-          </h1>
-          <p className="hero-sub">
-            A refreshing range of seven bold flavours, brewed for the moments
-            that need a little fizz. Grab a can, find your favourite, and
-            tell everyone about it.
-          </p>
-          <div className="hero-actions">
-            <Link to="colasec" smooth={true} offset={-70} duration={600} className="btn btn-primary">
-              Explore flavours
-            </Link>
-            <Link to="contactsec" smooth={true} offset={-40} duration={600} className="btn btn-ghost">
-              Contact
-            </Link>
-          </div>
+          <h1 className="hero-title">Sip &amp; say YOW.</h1>
         </div>
 
         <div
           className="showcase"
-          style={{ '--show-accent': active.accent, '--show-soft': active.soft }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="showcase-card" onClick={goToProduct} role="button" tabIndex={0}>
-            <div className="showcase-banner">
-              <span>Sip &amp; say</span>
-              <h3>{active.nav.replace('YOW! ', '')}</h3>
-            </div>
+          <div className="showcase-glow" aria-hidden="true" />
 
-            <div className="showcase-media">
-              <img key={active.id} src={active.image} alt={active.name} />
-            </div>
-
-            <div className="showcase-info">
-              <span className="showcase-info-icon">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <rect x="4" y="1.5" width="8" height="13" rx="2.5" stroke="currentColor" strokeWidth="1.3"/>
-                  <path d="M6 4.5H10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/>
-                </svg>
-              </span>
-              <div className="showcase-info-text">
-                <strong>Ready to ship</strong>
-                <span>{active.pack} cans</span>
-              </div>
-              <span className="showcase-cta">
-                Explore
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                  <path d="M3 1.5L9 6L3 10.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </span>
-            </div>
-          </div>
-
-          <div className="showcase-footer">
-            <div className="showcase-footer-label">
+          <div className="showcase-row">
+            <div className="showcase-meta">
               <span>Current flavour</span>
               <strong>{active.nav}</strong>
             </div>
-            <div className="showcase-arrows">
-              <button onClick={prev} aria-label="Previous flavour">
-                <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+
+            <div className="showcase-can-wrap">
+              <button className="showcase-arrow" onClick={prev} aria-label="Previous flavour">
+                <svg width="14" height="14" viewBox="0 0 15 15" fill="none">
                   <path d="M9.5 2.5L4 7.5L9.5 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </button>
-              <button onClick={next} aria-label="Next flavour">
-                <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+
+              <div className="showcase-can-float">
+                <img
+                  key={active.id}
+                  className="showcase-can-img"
+                  src={active.image}
+                  alt={active.name}
+                  onClick={goToProduct}
+                  role="button"
+                  tabIndex={0}
+                />
+              </div>
+
+              <button className="showcase-arrow" onClick={next} aria-label="Next flavour">
+                <svg width="14" height="14" viewBox="0 0 15 15" fill="none">
                   <path d="M5.5 2.5L11 7.5L5.5 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </button>
             </div>
           </div>
 
-          <div className="showcase-dots">
+          {/* <div className="showcase-dots">
             {flavors.map((f, i) => (
               <button
                 key={f.id}
@@ -111,7 +80,7 @@ const Hero = () => {
                 aria-label={`Show ${f.nav}`}
               />
             ))}
-          </div>
+          </div> */}
         </div>
       </div>
 
