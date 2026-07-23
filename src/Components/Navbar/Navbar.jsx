@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './Navbar.css'
-import logoDark from '../../assets/logo_dark.png'
+import logoDark from '../../assets/image.png'
 import { Link } from 'react-router-dom'
 import { flavors } from '../../data/flavors'
 

@@ -3,7 +3,6 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from '../Navbar/Navbar'
 import Footer from '../Footer/Footer'
 import Scrolltop from '../Scrolltop/Scrolltop'
-import FlavorRail from '../FlavorRail/FlavorRail'
 
 const Layout = () => {
   const { pathname } = useLocation()
@@ -20,7 +19,6 @@ const Layout = () => {
       </main>
       <Footer />
       <Scrolltop />
-      <FlavorRail />
     </div>
   )
 }

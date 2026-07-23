@@ -3,7 +3,7 @@ import SEO from '../../Components/SEO/SEO'
 import Hero from '../../Components/Hero/Hero'
 import About from '../../Components/About/About'
 import Product from '../../Components/Product/Product'
-import FeaturedProducts from '../../Components/FeaturedProducts/FeaturedProducts'
+//import FeaturedProducts from '../../Components/FeaturedProducts/FeaturedProducts'
 import SectionHeading from '../../Components/SectionHeading/SectionHeading'
 import Spotlight from '../../Components/Spotlight/Spotlight'
 import './Home.css'
@@ -11,7 +11,7 @@ import './Home.css'
 const TRUST_FACTS = [
   { value: '7', label: 'Bold flavours' },
   { value: '24×330ml', label: 'Case size' },
-  { value: 'Worldwide', label: 'Shipping' },
+  // { value: 'Worldwide', label: 'Shipping' },
 ]
 
 const Home = () => {
@@ -81,7 +81,7 @@ const Home = () => {
         <Product />
       </section>
 
-      <FeaturedProducts />
+      {/* // <FeaturedProducts /> */}
 
       <section className="home-cta">
         <div className="wrap home-cta-inner">

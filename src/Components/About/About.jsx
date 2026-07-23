@@ -5,7 +5,7 @@ const FEATURES = [
   {
     icon: '🚀',
     title: 'Scale & Range',
-    copy: 'With over 28 active SKUs across cans, PET bottles, and glass, YOW Drinks offers one of the most versatile portfolios in the market. From everyday classics to viral flavours, the brand is built to deliver both consistency and excitement.',
+    copy: 'YOW Drinks currently features 7 premium canned products. Glass bottles and PET bottles are coming soon as we continue to expand our product range.',
   },
   {
     icon: '🏪',
